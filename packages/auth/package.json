@@ -1,0 +1,24 @@
+{
+  "name": "@smarts/auth",
+  "type": "module",
+  "exports": {
+    ".": {
+      "default": "./src/index.ts"
+    },
+    "./*": {
+      "default": "./src/*.ts"
+    }
+  },
+  "scripts": {},
+  "dependencies": {
+    "@smarts/db": "workspace:*",
+    "@smarts/env": "workspace:*",
+    "better-auth": "catalog:",
+    "dotenv": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@smarts/config": "workspace:*",
+    "typescript": "catalog:"
+  }
+}
