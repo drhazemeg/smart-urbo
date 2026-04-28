@@ -1,10 +1,11 @@
 import { createRouter as createTanStackRouter } from "@tanstack/react-router";
 import { setupRouterSsrQueryIntegration } from "@tanstack/react-router-ssr-query";
 
-import "./index.css";
 import Loader from "./components/loader";
 import { routeTree } from "./routeTree.gen";
 import { orpc, queryClient } from "./utils/orpc";
+
+import "./index.css";
 
 export const getRouter = () => {
   const router = createTanStackRouter({
@@ -25,7 +26,7 @@ export const getRouter = () => {
 };
 
 declare module "@tanstack/react-router" {
-  interface Register {
+  type Register = {
     router: ReturnType<typeof getRouter>;
-  }
+  };
 }

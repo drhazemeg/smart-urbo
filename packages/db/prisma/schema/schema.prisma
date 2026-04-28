@@ -1,9 +1,68 @@
 generator client {
-  provider = "prisma-client"
-  output   = "../generated"
-  moduleFormat = "esm"
+  provider               = "prisma-client"
+  output                 = "../generated/prisma"
+  moduleFormat           = "esm"
+  runtime                = "bun"
+  generatedFileExtension = "ts"
+  importFileExtension    = "ts"
 }
 
 datasource db {
   provider = "postgresql"
 }
+
+// generator zod {
+//   provider                         = "zod-prisma-types"
+//   output                           = "../generated/zod"
+//   useMultipleFiles                 = false // split into smaller files for performance
+//   writeBarrelFiles                 = false // avoid extra index.ts in each folder
+//   createInputTypes                 = true // skip input types unless you need them
+//   createModelTypes                 = true // keep model schemas for validation
+//   addInputTypeValidation           = false // reduces duplication
+//   addIncludeType                   = false
+//   addSelectType                    = false
+//   validateWhereUniqueInput         = false // avoids unused imports
+//   createOptionalDefaultValuesTypes = false
+//   createRelationValuesTypes        = false
+//   createPartialTypes               = false
+//   useDefaultValidators             = true // keep helpful defaults
+//   coerceDate                       = true
+//   writeNullishInModelTypes         = false
+// }
+
+// generator zod {
+//   provider = "prisma-zod-generator"
+//   output   = "../generated/zod"
+
+//   useMultipleFiles = false // generates a single file for all schemas
+//   config           = "./zod-generator.json" // external config file for cleaner schema.prisma
+//   // Recommended config for minimal schemas
+//   decimalMode      = "decimal" // ensures proper handling of Prisma.Decimal
+//   mode             = "minimal" // generates only essential schemas
+//   pureModels       = true // keeps schemas aligned with Prisma models
+// }
+
+// generator zod {
+//   provider                         = "zod-prisma-types"
+//   output                           = "../generated/zod" // default is ./generated/zod
+//   useMultipleFiles                 = false // default is false
+//   writeBarrelFiles                 = false // default is true
+//   createInputTypes                 = true // default is true
+//   createModelTypes                 = true // default is true
+//   addInputTypeValidation           = true // default is true
+//   addIncludeType                   = false // default is true
+//   addSelectType                    = false // default is true
+//   validateWhereUniqueInput         = true // default is true
+//   createOptionalDefaultValuesTypes = false // default is false
+//   createRelationValuesTypes        = false // default is false
+//   createPartialTypes               = false // default is false
+//   useDefaultValidators             = true // default is true
+//   coerceDate                       = true // default is true
+//   writeNullishInModelTypes         = false // default is false
+// }
+
+// // generator zod {
+// //   provider = "prisma-zod-generator"
+// //   output   = "../generated/zod"
+// //   config   = "./zod-generator.json"
+// // }

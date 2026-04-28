@@ -1,7 +1,7 @@
 import { devToolsMiddleware } from "@ai-sdk/devtools";
 import { google } from "@ai-sdk/google";
 import { createFileRoute } from "@tanstack/react-router";
-import { streamText, type UIMessage, convertToModelMessages, wrapLanguageModel } from "ai";
+import { convertToModelMessages, streamText, type UIMessage, wrapLanguageModel } from "ai";
 
 export const Route = createFileRoute("/api/ai/$")({
   server: {

@@ -1,14 +1,8 @@
-import { PrismaPg } from "@prisma/adapter-pg";
-import { env } from "@smarts/env/server";
+// packages/database/src/index.ts
 
-import { PrismaClient } from "../prisma/generated/client";
+// Export all generated types and utilities (server-side)
+export * from "../prisma/generated/prisma/client";
 
-export function createPrismaClient() {
-  const adapter = new PrismaPg({
-    connectionString: env.DATABASE_URL,
-  });
-  return new PrismaClient({ adapter });
-}
+// Export the PrismaClient instance (server-side only)
 
-const prisma = createPrismaClient();
-export default prisma;
+export { db, default as prisma } from "./client";

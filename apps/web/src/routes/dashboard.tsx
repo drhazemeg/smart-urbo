@@ -11,12 +11,13 @@ export const Route = createFileRoute("/dashboard")({
     return { session };
   },
   loader: async ({ context }) => {
-    if (!context.session) {
+    const { session } = context;
+    if (!session) {
       throw redirect({
-        to: "/login",
+        to: "/login"
       });
     }
-  },
+  }
 });
 
 function RouteComponent() {

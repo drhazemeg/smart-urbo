@@ -1,0 +1,21 @@
+{
+  "globalExclusions": {
+    "input": ["id", "createdAt", "updatedAt"],
+    "pure": ["password", "hashedPassword"],
+    "result": []
+  },
+  "mode": "minimal",
+  "pureModels": true,
+  "variants": {
+    "input": {
+      "enabled": false
+    },
+    "pure": {
+      "enabled": true,
+      "suffix": ".model"
+    },
+    "result": {
+      "enabled": false
+    }
+  }
+}

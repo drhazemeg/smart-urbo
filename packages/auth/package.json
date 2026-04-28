@@ -1,24 +1,42 @@
 {
   "name": "@smarts/auth",
   "type": "module",
+  "imports": {
+    "#@/*": "./src/*.ts"
+  },
   "exports": {
     ".": {
-      "default": "./src/index.ts"
+      "default": "./src/index.ts",
+      "types": "./dist/index.d.ts"
     },
-    "./*": {
-      "default": "./src/*.ts"
-    }
+    "./*": "./src/*.ts"
   },
-  "scripts": {},
+  "scripts": {
+    "auth:generate": "dotenv -e ../../apps/web/.env -- bunx auth@latest generate --config ./src/index.ts --output ../db/prisma/schema/auth.prisma",
+    "auth:migrate": "dotenv -e ../../apps/web/.env -- bunx auth@latest migrate --config ./src/index.ts",
+    "auth:secret": "bunx auth@latest secret",
+    "typecheck": "tsc --noEmit"
+  },
   "dependencies": {
+    "@better-auth/core": "^1.6.9",
+    "@better-auth/drizzle-adapter": "^1.6.9",
+    "@better-auth/prisma-adapter": "^1.6.9",
+    "@better-auth/utils": "^0.4.0",
     "@smarts/db": "workspace:*",
     "@smarts/env": "workspace:*",
     "better-auth": "catalog:",
-    "dotenv": "catalog:",
-    "zod": "catalog:"
+    "better-call": "^2.0.3",
+    "std-env": "catalog:"
   },
   "devDependencies": {
     "@smarts/config": "workspace:*",
+    "@types/node": "catalog:",
+    "dotenv-cli": "catalog:",
     "typescript": "catalog:"
+  },
+  "peerDependencies": {
+    "@smarts/db": "workspace:*",
+    "@tanstack/react-query": "catalog:",
+    "@tanstack/react-start": "catalog:"
   }
 }

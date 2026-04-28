@@ -1,0 +1,35 @@
+{
+  "name": "@smarts/logger",
+  "type": "module",
+  "module": "src/index.ts",
+  "exports": {
+    ".": {
+      "default": "./src/index.ts",
+      "types": "./dist/index.d.ts"
+    },
+    "./*": {
+      "default": "./src/*.ts",
+      "types": "./dist/*.d.ts"
+    },
+    "./client": "./src/client/index.ts",
+    "./server": "./src/server/index.ts",
+    "./server/hono": "./src/server/hono/middleware.ts",
+    "./server/tanstack-start": "./src/server/tanstack-start/middleware.ts"
+  },
+  "dependencies": {
+    "@logtape/logtape": "^2.0.5",
+    "@tanstack/react-start": "catalog:",
+    "defu": "catalog:",
+    "hono": "catalog:",
+    "pino": "^10.3.1"
+  },
+  "devDependencies": {
+    "@smarts/config": "workspace:*",
+    "@types/bun": "latest",
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}

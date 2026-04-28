@@ -1,11 +1,12 @@
 {
-  "extends": "@smarts/config/tsconfig.base.json",
   "compilerOptions": {
+    "composite": true,
     "declaration": true,
     "declarationMap": true,
-    "sourceMap": true,
     "outDir": "dist",
-    "composite": true,
+    "sourceMap": true,
     "strictNullChecks": true
-  }
+  },
+  "extends": "@smarts/config/tsconfig.base.json",
+  "include": ["src/**/*", "prisma/generated/**/*"]
 }

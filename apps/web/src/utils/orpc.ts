@@ -1,7 +1,6 @@
 import { createORPCClient } from "@orpc/client";
 import { RPCLink } from "@orpc/client/fetch";
-import { createRouterClient } from "@orpc/server";
-import type { RouterClient } from "@orpc/server";
+import { createRouterClient, type RouterClient } from "@orpc/server";
 import { createTanstackQueryUtils } from "@orpc/tanstack-query";
 import { createContext } from "@smarts/api/context";
 import { appRouter } from "@smarts/api/routers/index";
@@ -26,9 +25,7 @@ export const queryClient = new QueryClient({
 const getORPCClient = createIsomorphicFn()
   .server(() =>
     createRouterClient(appRouter, {
-      context: async () => {
-        return createContext({ req: getRequest() });
-      },
+      context: async () => createContext({ req: getRequest() }),
     }),
   )
   .client((): RouterClient<typeof appRouter> => {

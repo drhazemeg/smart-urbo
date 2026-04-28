@@ -6,7 +6,7 @@ out
 dist
 *.tgz
 /prisma/generated
-
+/prisma/migrations
 # code coverage
 coverage
 *.lcov

@@ -1,0 +1,122 @@
+import { Separator } from "@smarts/ui/components/separator";
+import { cn } from "@smarts/ui/lib/utils";
+import { type Content, type Editor, EditorContent, EditorContext } from "@tiptap/react";
+
+import { LinkBubbleMenu } from "./components/bubble-menu/link-bubble-menu";
+import { MeasuredContainer } from "./components/measured-container";
+import { SectionFive } from "./components/section/five";
+import { SectionFour } from "./components/section/four";
+import { SectionOne } from "./components/section/one";
+import { SectionThree } from "./components/section/three";
+import { SectionTwo } from "./components/section/two";
+import {
+  type UseMinimalTiptapEditorProps,
+  useMinimalTiptapEditor,
+} from "./hooks/use-minimal-tiptap";
+import { useTiptapEditor } from "./hooks/use-tiptap-editor";
+
+export type MinimalTiptapProps = {
+  className?: string;
+  editorContentClassName?: string;
+  onChange?: (value: Content) => void;
+  value?: Content;
+} & Omit<UseMinimalTiptapEditorProps, "onUpdate">;
+
+const Toolbar = ({ editor }: { editor: Editor }) => (
+  <div className="flex h-12 shrink-0 overflow-x-auto border-b border-border p-2">
+    <div className="flex w-max items-center gap-px">
+      <SectionOne activeLevels={[1, 2, 3, 4, 5, 6]} editor={editor} />
+
+      <Separator className="mx-2" orientation="vertical" />
+
+      <SectionTwo
+        activeActions={["bold", "italic", "underline", "strikethrough", "code", "clearFormatting"]}
+        editor={editor}
+        mainActionCount={3}
+      />
+
+      <Separator className="mx-2" orientation="vertical" />
+
+      <SectionThree editor={editor} />
+
+      <Separator className="mx-2" orientation="vertical" />
+
+      <SectionFour
+        activeActions={["orderedList", "bulletList"]}
+        editor={editor}
+        mainActionCount={0}
+      />
+
+      <Separator className="mx-2" orientation="vertical" />
+
+      <SectionFive
+        activeActions={["codeBlock", "blockquote", "horizontalRule"]}
+        editor={editor}
+        mainActionCount={0}
+      />
+    </div>
+  </div>
+);
+
+export const MinimalTiptapEditor = ({
+  value,
+  onChange,
+  className,
+  editorContentClassName,
+  ...props
+}: MinimalTiptapProps) => {
+  const editor = useMinimalTiptapEditor({
+    value,
+    onUpdate: onChange,
+    ...props,
+  });
+
+  if (!editor) {
+    return null;
+  }
+
+  return (
+    <EditorContext.Provider value={{ editor }}>
+      <MainMinimalTiptapEditor
+        className={className}
+        editor={editor}
+        editorContentClassName={editorContentClassName}
+      />
+    </EditorContext.Provider>
+  );
+};
+
+MinimalTiptapEditor.displayName = "MinimalTiptapEditor";
+
+export default MinimalTiptapEditor;
+
+export const MainMinimalTiptapEditor = ({
+  editor: providedEditor,
+  className,
+  editorContentClassName,
+}: MinimalTiptapProps & { editor: Editor }) => {
+  const { editor } = useTiptapEditor(providedEditor);
+
+  if (!editor) {
+    return null;
+  }
+
+  return (
+    <MeasuredContainer
+      as="div"
+      className={cn(
+        "min-data-[orientation=vertical]:h-72 flex h-auto w-full flex-col rounded-md border border-input shadow-xs",
+        "focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50",
+        className,
+      )}
+      name="editor"
+    >
+      <Toolbar editor={editor} />
+      <EditorContent
+        className={cn("minimal-tiptap-editor", editorContentClassName)}
+        editor={editor}
+      />
+      <LinkBubbleMenu editor={editor} />
+    </MeasuredContainer>
+  );
+};

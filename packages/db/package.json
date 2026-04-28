@@ -7,27 +7,48 @@
     },
     "./*": {
       "default": "./src/*.ts"
-    }
+    },
+    "./browser": "./src/browser.ts",
+    "./collections": "./src/db-collections/index.ts",
+    "./enums": "./src/enums.ts",
+    "./server": "./src/server.ts",
+    "./services": "./src/services/index.ts",
+    "./services/*": "./src/services/*.ts",
+    "./zod": "./src/zod/index.ts",
+    "./zod/*": "./src/zod/*.ts"
   },
   "scripts": {
-    "db:push": "prisma db push",
+    "build": "tsc -b",
+    "check-types": "tsc --noEmit",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
-    "postinstall": "prisma generate",
-    "db:studio": "prisma studio"
+    "db:push": "prisma db push",
+    "db:reset": "prisma migrate reset --force",
+    "db:seed": "prisma db seed",
+    "db:studio": "prisma studio",
+    "dev": "tsc -b --watch",
+    "postinstall": "prisma generate"
   },
   "dependencies": {
-    "@prisma/adapter-pg": "^7.7.0",
-    "@prisma/client": "catalog:",
+    "@faker-js/faker": "10.4.0",
+    "@prisma/adapter-pg": "^7.8.0",
+    "@prisma/client": "^7.8.0",
     "@smarts/env": "workspace:*",
+    "@tanstack/react-db": "0.1.83",
+    "date-fns": "^4.1.0",
+    "date-fns-tz": "^3.2.0",
+    "decimal.js": "10.6.0",
     "dotenv": "catalog:",
-    "pg": "^8.17.1",
-    "zod": "catalog:"
+    "pg": "^8.20.0",
+    "prisma-json-types-generator": "4.1.1",
+    "prisma-zod-generator": "2.1.4",
+    "zod": "^4.3.6",
+    "zod-prisma-types": "3.3.11"
   },
   "devDependencies": {
     "@smarts/config": "workspace:*",
-    "@types/pg": "^8.16.0",
-    "prisma": "^7.7.0",
+    "@types/pg": "^8.20.0",
+    "prisma": "^7.8.0",
     "typescript": "catalog:"
   }
 }

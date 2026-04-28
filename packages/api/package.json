@@ -19,6 +19,7 @@
     "@smarts/auth": "workspace:*",
     "@smarts/db": "workspace:*",
     "@smarts/env": "workspace:*",
+    "@smarts/logger": "workspace:*",
     "dotenv": "catalog:",
     "zod": "catalog:"
   },
